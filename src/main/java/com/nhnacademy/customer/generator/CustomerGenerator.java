@@ -74,9 +74,12 @@ public class CustomerGenerator implements Runnable {
             - 회원이름은 랜덤으로 생성됩니다.
                - 회원이름 생성 시 https://github.com/Devskiller/jfairy 이용해서 구현합니다.
          */
-        long id= atomicId.
-        Customer customer = new Customer(atomicId, generate().getName(), generate().getMoney());
+        Fairy fairy = Fairy.create();
+        Person person = fairy.person();
+        String name = person.getFullName();
+        long id= atomicId.incrementAndGet();
+        Customer customer = new Customer(id, name, DEFAULT_MONEY);
 
-        return null;
+        return customer;
     }
 }
