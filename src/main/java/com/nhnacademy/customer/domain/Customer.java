@@ -13,6 +13,7 @@
 package com.nhnacademy.customer.domain;
 
 import com.nhnacademy.customer.exception.InsufficientFundsException;
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
@@ -28,50 +29,81 @@ public class Customer {
 
     public Customer(long id, String name, int money) {
         // TODO#1-1 id < 1 또는 name이 null이거나 ""인 경우, 또는 money < 0이면 IllegalArgumentException이 발생합니다.
-
+        if (id < 1 || name == null || name.isEmpty() || money < 0) {
+            throw new IllegalArgumentException();
+        }
         // TODO#1-2 id, name, money를 초기화합니다.
+        this.id = id;
+        this.name = name;
+        this.money = money;
     }
 
     public long getId() {
         // TODO#1-3 메서드를 구현하세요. id를 반환합니다.
-        return 0L;
+        return id;
     }
 
     public String getName() {
         // TODO#1-4 메서드를 구현하세요. name을 반환합니다.
-        return null;
+        return name;
     }
 
     public int getMoney() {
         // TODO#1-5 메서드를 구현하세요. money를 반환합니다.
-        return 0;
+        return money;
     }
 
     public void pay(int amount) throws InsufficientFundsException {
         // TODO#1-6 amount(결제할 금액) < 0이면 IllegalArgumentException이 발생합니다.
-
+        if (amount < 0) {
+            throw new IllegalArgumentException();
+        }
         // TODO#1-7 money(회원 보유 금액) < amount(결제할 금액)이면 InsufficientFundsException이 발생합니다.
-
+        if (money < amount) {
+            throw new IllegalArgumentException();
+        }
         // TODO#1-8 메서드를 구현합니다. money에서 amount만큼 차감합니다.
-
+        money -= amount;
         log.debug("customer: {}, pay : {}", this, amount);
     }
 
     @Override
     public String toString() {
         // TODO#1-9 id, name, money가 반환될 수 있도록 구현합니다.
-        return null;
+        return "id=" + id + ",name=" + name + ",money=" + money;
     }
 
     // TODO#1-10 Customer 객체 비교를 위해 구현합니다. (비교 기준: id, name, money 일치)
+
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (o == null || getClass() != o.getClass()) return false;
+        //getClass() != o.getClass()는 왼쪽은 지금 여기 클래스와 오른쪽은 비교대상 Customer와 Customer와 비교해야함 아니면 false
+        Customer customer = (Customer) o;
+        return id == customer.id && money == customer.money && Objects.equals(name, customer.name);
     }
 
-    // TODO#1-11 (id, name, money) 기준으로 hashCode()를 구현합니다.
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(id, name, money);
+        /*
+        Objects.hashCode(id)
+         + Objects.hashCode(name)
+        + Objects.hashCode(money);
+
+        id = 1        → 1
+        name = "kim"  → 107907
+        money = 5000 → 5000
+
+        결과 = 1 + 107907 + 5000 = 112908
+        -----------------------------------------------
+
+        Objects.hash(id, name, money);
+
+        int result = 1;
+        result = 31 * result + Objects.hashCode(id);
+        result = 31 * result + Objects.hashCode(name);
+        result = 31 * result + Objects.hashCode(money);
+         */
     }
 }
