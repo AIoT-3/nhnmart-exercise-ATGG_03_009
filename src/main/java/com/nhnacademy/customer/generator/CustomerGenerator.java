@@ -42,7 +42,7 @@ public class CustomerGenerator implements Runnable {
         }
         // TODO#4-2 enteringQueue, atomicId를 0으로 초기화합니다.
         this.enteringQueue = enteringQueue;
-        atomicId = new AtomicLong();
+        atomicId = new AtomicLong(0);
 
     }
 
@@ -53,6 +53,17 @@ public class CustomerGenerator implements Runnable {
             - while 조건을 수정하세요.
             - 1초 간격으로 회원을 enteringQueue의 대기열에 등록합니다.
         */
+        while (!Thread.currentThread().isInterrupted()){
+            try{
+                Thread.sleep(1000);
+
+                Customer customer = generate();
+                enteringQueue.addCustomer(customer);
+                log.debug("Customer: ",customer);
+            }catch (InterruptedException e){
+                Thread.currentThread().interrupted();
+            }
+        }
 
     }
 
@@ -63,6 +74,8 @@ public class CustomerGenerator implements Runnable {
             - 회원이름은 랜덤으로 생성됩니다.
                - 회원이름 생성 시 https://github.com/Devskiller/jfairy 이용해서 구현합니다.
          */
+        long id= atomicId.
+        Customer customer = new Customer(atomicId, generate().getName(), generate().getMoney());
 
         return null;
     }
