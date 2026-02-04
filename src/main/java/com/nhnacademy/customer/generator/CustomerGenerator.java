@@ -37,8 +37,12 @@ public class CustomerGenerator implements Runnable {
 
     public CustomerGenerator(EnteringQueue enteringQueue) {
         // TODO#4-1 enteringQueue null이면 'IllegalArgumentException'이 발생하는지 검증합니다.
-
+        if(enteringQueue == null){
+            throw new IllegalArgumentException();
+        }
         // TODO#4-2 enteringQueue, atomicId를 0으로 초기화합니다.
+        this.enteringQueue = enteringQueue;
+        atomicId = new AtomicLong();
 
     }
 
@@ -49,6 +53,7 @@ public class CustomerGenerator implements Runnable {
             - while 조건을 수정하세요.
             - 1초 간격으로 회원을 enteringQueue의 대기열에 등록합니다.
         */
+
     }
 
     private Customer generate(){
