@@ -34,11 +34,14 @@ public class EnteringQueue {
     private int capacity;
     public EnteringQueue(){
         // TODO#3-1 기본 생성자 구현, capacity = DEFAULT_CAPACITY입니다.
+        this.capacity = DEFAULT_CAPACITY;
     }
 
     public EnteringQueue(int capacity) {
         // TODO#3-2 capacity <= 0이면 IllegalArgumentException이 발생합니다.
+        if(capacity<=0){
 
+        }
         // TODO#3-3 capacity와 queue를 초기화합니다.
     }
 
