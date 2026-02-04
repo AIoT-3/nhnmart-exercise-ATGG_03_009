@@ -35,7 +35,6 @@ public class EnteringQueue {
     public EnteringQueue(){
         // TODO#3-1 기본 생성자 구현, capacity = DEFAULT_CAPACITY입니다.
         this.capacity = DEFAULT_CAPACITY;
-        this.queue = new LinkedList<>();
     }
 
     public EnteringQueue(int capacity) {
@@ -56,7 +55,7 @@ public class EnteringQueue {
             try{
                 wait();
             }catch (InterruptedException e){
-                Tread.currentTread.interrupt();
+                throw new RuntimeException(e);
             }
         }
 
@@ -71,17 +70,18 @@ public class EnteringQueue {
             try{
                 wait();
             }catch (InterruptedException e){
-                Tread.currentTread.interrupt();
+                throw new RuntimeException(e);
             }
         }
         // TODO#3-7 queue에서 Customer를 반환합니다. 대기하고 있던 Thread를 깨웁니다.
+        notifyAll();
+        return queue.poll();
 
-        return ;
     }
 
     // TODO#3-8 queue size를 반환합니다.
     public int getQueueSize(){
-        return 0;
+        return queue.size();
     }
 
 }
