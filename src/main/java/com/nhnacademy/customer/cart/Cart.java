@@ -34,7 +34,7 @@ public class Cart implements Serializable {
 
     public void tryAddItem(CartItem cartItem) throws ProductAlreadyExistsException {
         // TODO#2-2 장바구니에 아이템이 이미 존재한다면 ProductAlreadyExistsException 예외가 발생합니다.
-        if(cartItems.contains(cartItem)){
+        if (cartItems.contains(cartItem)) {
             throw new ProductAlreadyExistsException(cartItem.getProductId());
         }
         // TODO#2-3 cartItem에 아이템을 추가하는 코드를 작성하세요.
@@ -42,7 +42,7 @@ public class Cart implements Serializable {
 
     }
 
-    public void clear(){
+    public void clear() {
         // TODO#2-4 장바구니 cartItems를 초기화합니다.
         cartItems.clear();
     }
