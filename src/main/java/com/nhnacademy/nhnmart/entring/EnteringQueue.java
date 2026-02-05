@@ -34,8 +34,8 @@ public class EnteringQueue {
     private final int capacity;
     public EnteringQueue(){
         // TODO#3-1 기본 생성자 구현, capacity = DEFAULT_CAPACITY 입니다.
-        this.capacity = 0;
-        this.queue = null;
+        this.capacity = DEFAULT_CAPACITY;
+        this.queue = new LinkedList<>();
     }
 
     public EnteringQueue(int capacity) {
