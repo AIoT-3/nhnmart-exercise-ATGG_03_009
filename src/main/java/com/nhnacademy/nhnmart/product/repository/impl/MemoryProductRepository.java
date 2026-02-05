@@ -34,32 +34,34 @@ public class MemoryProductRepository implements ProductRepository {
     @Override
     public void save(Product product) {
         // TODO#6-4-1 Product 저장
-        productConcurrentMap.put(product.getId(),product);
+        productConcurrentMap.put(product.getId(), product);
 
     }
+
     @Override
     public Optional<Product> findById(long id) {
         // TODO#6-4-2 id에 해당되는 Product 조회
         Product product = productConcurrentMap.get(id);
-        return  Objects.isNull(product) ? Optional.empty() : Optional.of(product);
+        return Objects.isNull(product) ? Optional.empty() : Optional.of(product);
     }
 
     @Override
     public void deleteById(long id) {
         // TODO#6-4-3 id에 해당하는 Product 삭제
-        Product product = productConcurrentMap.get(id);
-        productConcurrentMap.remove(product);
+        productConcurrentMap.remove(id);
     }
 
     @Override
     public boolean existById(long id) {
         // TODO#6-4-4 id에 해당하는 Product 존재 여부를 체크해서 반환합니다.
-        return false;
+        Product product = productConcurrentMap.get(id);
+        return Objects.isNull(product);
     }
 
     @Override
     public long count() {
         // TODO#6-4-5 전체 Product 수 반환
+        
         return 0;
     }
 
