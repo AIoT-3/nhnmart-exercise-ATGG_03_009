@@ -40,10 +40,12 @@ public class ProductServiceImpl implements ProductService {
 
     public ProductServiceImpl(ProductRepository productRepository, ProductParser productParser) {
         // TODO#6-5-1 productRepository 또는 productParser가 null이면 IllegalArgumentException이 발생합니다.
-
-
+        if(productParser == null || productRepository == null){
+            throw new IllegalArgumentException();
+        }
         // TODO#6-5-2 productRepository, productParser를 초기화합니다.
-
+        this.productParser = productParser;
+        this.productRepository = productRepository;
         // TODO#6-5-3 init() 메서드를 호출하여 초기화합니다.
 
     }
