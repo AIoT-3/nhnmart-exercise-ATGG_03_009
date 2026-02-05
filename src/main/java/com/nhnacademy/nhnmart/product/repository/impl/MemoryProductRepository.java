@@ -61,7 +61,7 @@ public class MemoryProductRepository implements ProductRepository {
     @Override
     public long count() {
         // TODO#6-4-5 전체 Product 수 반환
-        
+
         return 0;
     }
 
