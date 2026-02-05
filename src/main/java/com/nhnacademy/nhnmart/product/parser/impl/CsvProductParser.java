@@ -38,12 +38,12 @@ public class CsvProductParser implements ProductParser {
 
     public CsvProductParser() {
         // TODO#6-2-1 기본 생성자 구현, getProductsStream()을 이용해서 inputStream을 초기화합니다.
-
+        this.inputStream = getProductsStream();
     }
 
     public CsvProductParser(InputStream inputStream){
         // TODO#6-2-2 inputStream parameter로 전달됩니다. 초기화합니다.
-
+        this.inputStream = inputStream;
     }
 
     @Override
@@ -62,6 +62,9 @@ public class CsvProductParser implements ProductParser {
     @Override
     public void close() throws IOException {
         // TODO#6-2-5 inputStream 객체가 존재하면 close() 메서드를 호출해서 자원을 해제합니다.
+        if(inputStream.()){
+            close();
+        }
         
     }
 }
