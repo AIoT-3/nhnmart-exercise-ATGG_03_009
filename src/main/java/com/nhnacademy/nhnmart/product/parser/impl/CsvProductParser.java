@@ -62,8 +62,8 @@ public class CsvProductParser implements ProductParser {
     @Override
     public void close() throws IOException {
         // TODO#6-2-5 inputStream 객체가 존재하면 close() 메서드를 호출해서 자원을 해제합니다.
-        if(inputStream.()){
-            close();
+        if(inputStream != null){
+            inputStream.close();
         }
         
     }

@@ -14,6 +14,7 @@ package com.nhnacademy.nhnmart.product.repository.impl;
 
 import com.nhnacademy.nhnmart.product.domain.Product;
 import com.nhnacademy.nhnmart.product.repository.ProductRepository;
+import com.nhnacademy.nhnmart.product.service.ProductService;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -33,12 +34,14 @@ public class MemoryProductRepository implements ProductRepository {
     @Override
     public void save(Product product) {
         // TODO#6-4-1 Product 저장
+        productConcurrentMap.put(product.getId(),product);
 
     }
     @Override
     public Optional<Product> findById(long id) {
         // TODO#6-4-2 id에 해당되는 Product 조회
-        return null;
+
+        return
     }
 
     @Override
