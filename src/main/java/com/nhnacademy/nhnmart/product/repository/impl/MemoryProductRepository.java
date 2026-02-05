@@ -41,13 +41,14 @@ public class MemoryProductRepository implements ProductRepository {
     public Optional<Product> findById(long id) {
         // TODO#6-4-2 id에 해당되는 Product 조회
         Product product = productConcurrentMap.get(id);
-        return  Objects.isNull(product) ?
+        return  Objects.isNull(product) ? Optional.empty() : Optional.of(product);
     }
 
     @Override
     public void deleteById(long id) {
         // TODO#6-4-3 id에 해당하는 Product 삭제
-
+        Product product = productConcurrentMap.get(id);
+        productConcurrentMap.remove(product);
     }
 
     @Override
