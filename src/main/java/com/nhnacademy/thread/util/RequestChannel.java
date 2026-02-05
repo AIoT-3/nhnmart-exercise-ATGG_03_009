@@ -53,6 +53,7 @@ public class RequestChannel {
 
         // TODO#8-2-5 requestQueue에 executable(작업)을 추가하고 대기하고 있는 Thread를 깨웁니다.
         requestQueue.add(executable);
+        notifyAll();
     }
 
     public synchronized Executable getRequest(){
