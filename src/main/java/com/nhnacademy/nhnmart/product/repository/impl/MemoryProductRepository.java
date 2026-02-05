@@ -40,8 +40,8 @@ public class MemoryProductRepository implements ProductRepository {
     @Override
     public Optional<Product> findById(long id) {
         // TODO#6-4-2 id에 해당되는 Product 조회
-
-        return
+        Product product = productConcurrentMap.get(id);
+        return  Objects.isNull(product) ?
     }
 
     @Override
