@@ -48,6 +48,7 @@ public class RequestHandler implements Runnable {
             }catch (Exception e){
                 // TODO#8-3-5 InterruptedException이 발생하면 interrupted flag 값이 false 상태로 설정됩니다. 'Thread.currentThread().interrupt()'를 호출하여 다시 true 상태로 변경 합니다.
                 // 상위 레벨의 다른 코드 또는 Thread가 이 Thread가 인터럽트되었음을 인지할 수 있습니다.
+                // interrupted flag => Thread.currentThread().interrupt() 사용
                 if(e instanceof  InterruptedException){
                     Thread.currentThread().interrupt();
                 }

@@ -69,7 +69,7 @@ public class ThreadPool {
           - mutex, semaphore, synchronized 등등.. 적절히 구현합니다.
         */
         synchronized (this){// 동기화
-            for(int i =0; i<poolSize; i++){
+            for(int i =0; i<poolSize; i++){ // poolSize만큼 스레드 만들기
                 Thread thread = new Thread(runnable);
                 threadList.add(thread);
             }
