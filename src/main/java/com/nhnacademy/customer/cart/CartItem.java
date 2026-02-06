@@ -48,13 +48,10 @@ public class CartItem implements Serializable {
 
     @Override
     public boolean equals(Object o) {
-        if(o == null || getClass() == o.getClass()){
-            return false;
-        }
-        Customer customer = (Customer) o;
-        long id = getProductId();
-        int quantity = getQuantity();
-        return
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        CartItem cartItem = (CartItem) o;
+        return productId == cartItem.productId && quantity == cartItem.quantity;
     }
 
     // TODO#2-11 (productId, quantity)를 기준으로 hashCode()를 구현합니다.
