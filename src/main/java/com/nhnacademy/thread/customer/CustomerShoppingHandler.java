@@ -49,13 +49,15 @@ public class CustomerShoppingHandler implements Runnable {
     public CustomerShoppingHandler(EnteringQueue enteringQueue, ProductService productService, RequestChannel checkoutChannel) {
 
         //TODO#9-1-1 enteringQueue, productService, checkoutChannel null check, IllegalArgumentException 발생
-
+        if(enteringQueue ==null||productService == null||checkoutChannel==null){
+            throw new IllegalArgumentException();
+        }
 
         //TODO#9-1-2 enteringQueue, productService,checkoutChannel,generator 초기화 합니다.
-        this.enteringQueue = null;
-        this.productService = null;
-        this.checkoutChannel = null;
-        this.generator = null;
+        this.enteringQueue = enteringQueue;
+        this.productService = productService;
+        this.checkoutChannel = checkoutChannel;
+        this.generator = RandomGenerator.getDefault();
     }
 
     @Override
@@ -68,15 +70,17 @@ public class CustomerShoppingHandler implements Runnable {
                    CartManager.initialize를 호출해서 해당 Thread내에서 Customer(고객), Cart(장바구니) 공유될 수 있도록 설정 합니다.
                  */
 
+
                 //enteringQueue(입장 대기열) 부터 입장시킬 고객 얻기
-                Customer customer = null;
+                Customer customer = enteringQueue.getCustomer();
+
 
                 //TODO#9-1-3 CartLocal.initialize() 호출하여 초기화 합니다.
-
+                CartLocal.initialize(customer);
 
 
                 //TODO#9-1-4 1~10초 랜덤하게 sleep 합니다. s값을 구현합니다.
-                int s = 0;
+                int s = generator.nextInt(1,11);
                 Thread.sleep(s*1000);
 
                 //shopping() method를 구현 합니다.
@@ -91,7 +95,7 @@ public class CustomerShoppingHandler implements Runnable {
                 log.debug("shopping : {}",e.getMessage(),e);
             }finally {
                 //TODO#9-1-5 해당 Thread는 checkoutChannel(결제 대기열)에 등록 후 CartLocal.reset() 호출하여 customerLocal, cartLocal 초기화
-
+                CartLocal.reset();
             }
         }
     }
@@ -106,7 +110,7 @@ public class CustomerShoppingHandler implements Runnable {
         */
 
         //CartLocal 부터 고객의 장바구니 얻기
-        Cart cart = null;
+        Cart cart = CartLocal.getCart();
 
         //쇼핑 횟수(랜덤) 만큼 쇼핑 합니다.
         for(int i=0; i<getShoppingCountByRand(); i++) {
@@ -116,12 +120,19 @@ public class CustomerShoppingHandler implements Runnable {
             int buyCount = getBuyCountByRand();
 
             //TODO#9-1-6 구매 수량보다 제품의 수량이 부족하다면 해당 제품은 카트에 담지 않습니다, if 조건을 변경하세요.
-            if(true){
+            if(product.getQuantity() < buyCount){
                 continue;
             }
 
             //TODO#9-1-6 장바구니에 cartItem을 추가 합니다. productService.pickProduct() 호출 후 추가한 제품의 수량을 감산 합니다.
             //추가하는 과정에서 Exception이 발생하면 log.debug()를 이용해서 로그를 작성 합니다.
+            try{
+                CartItem cartItem = new CartItem(productId,product.getQuantity());
+
+
+            }catch (Exception e){
+                log.debug("%s",e);
+            }
 
         }
 
