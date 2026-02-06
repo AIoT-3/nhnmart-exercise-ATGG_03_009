@@ -55,7 +55,7 @@ public class App
         */
 
         //TODO#10-1 checkout 대기열의 queueSize : 20으로 설정 합니다.
-        RequestChannel checkoutChannel = null;
+        RequestChannel checkoutChannel = new RequestChannel(20);
 
         //TODO#10-2 shoppingThreadPool, poolSize=10 생성후 실행 합니다.
         Runnable customerRunnable = null;
