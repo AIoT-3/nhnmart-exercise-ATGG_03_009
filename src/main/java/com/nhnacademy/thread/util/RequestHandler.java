@@ -40,10 +40,10 @@ public class RequestHandler implements Runnable {
         while(!Thread.currentThread().isInterrupted()){
             try{
                 // TODO#8-3-4 channel.getRequest()를 호출해서 execute() 메서드를 실행합니다.
-//                channel.getRequest().execute();
+                channel.getRequest().execute();
 
-                Executable request = channel.getRequest();
-                request.execute();
+//                Executable request = channel.getRequest();
+//                request.execute();
                 Thread.sleep(100);
             }catch (Exception e){
                 // TODO#8-3-5 InterruptedException이 발생하면 interrupted flag 값이 false 상태로 설정됩니다. 'Thread.currentThread().interrupt()'를 호출하여 다시 true 상태로 변경 합니다.
