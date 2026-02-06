@@ -52,12 +52,17 @@ public class CartItem implements Serializable {
             return false;
         }
         Customer customer = (Customer) o;
-
+        long id = getProductId();
+        int quantity = getQuantity();
+        return
     }
 
     // TODO#2-11 (productId, quantity)를 기준으로 hashCode()를 구현합니다.
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(productId, quantity);
     }
 }
+
+
+
