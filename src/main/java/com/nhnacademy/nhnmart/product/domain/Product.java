@@ -107,10 +107,10 @@ public class Product {
         if (o == null || getClass() != o.getClass()) return false;
         Product product = (Product) o;
         return id == product.id
-                && item == product.item
-                && maker == product.maker
-                && specification == product.specification
-                && unit == product.unit
+                && Objects.equals(item, product.item)
+                && Objects.equals(maker, product.maker)
+                && Objects.equals(specification, product.specification)
+                && Objects.equals(unit, product.unit)
                 && price == product.price
                 && quantity == product.quantity;
     }
