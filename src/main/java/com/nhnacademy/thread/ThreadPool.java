@@ -68,7 +68,7 @@ public class ThreadPool {
           - Thread가 생성되는 과정은 동기화되어야 합니다.
           - mutex, semaphore, synchronized 등등.. 적절히 구현합니다.
         */
-        synchronized (this){
+        synchronized (this){// 동기화
             for(int i =0; i<poolSize; i++){
                 Thread thread = new Thread(runnable);
                 threadList.add(thread);
