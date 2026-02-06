@@ -130,7 +130,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public int returnProduct(long id, int quantity) {
-                 /* TODO#6-5-11 장바구니에 담았던 quantity(수량)만큼 제품 저장소에 반납합니다.
+        /* TODO#6-5-11 장바구니에 담았던 quantity(수량)만큼 제품 저장소에 반납합니다.
             - updateQuantity 메서드를 호출해서 quantity만큼 증가한 수량으로 변경합니다.
             - 합산된 수량을 반환합니다.
             - 조회 : getProduct(id)
