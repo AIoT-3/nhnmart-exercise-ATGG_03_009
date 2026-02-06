@@ -33,7 +33,7 @@ import java.util.Objects;
 public class CsvProductParser implements ProductParser {
 
     // 제품의 기본 수량 = 100개
-    private final int DEFAULT_QUANTITY=100;
+    private final int DEFAULT_QUANTITY = 100;
     private InputStream inputStream;
 
     public CsvProductParser() {
@@ -41,7 +41,7 @@ public class CsvProductParser implements ProductParser {
         this.inputStream = getProductsStream();
     }
 
-    public CsvProductParser(InputStream inputStream){
+    public CsvProductParser(InputStream inputStream) {
         // TODO#6-2-2 inputStream parameter로 전달됩니다. 초기화합니다.
         this.inputStream = inputStream;
     }
@@ -55,6 +55,40 @@ public class CsvProductParser implements ProductParser {
          */
         List<Product> products = new ArrayList<>();
 
+        try (CSVParser parser = CSVParser.parse(inputStream, StandardCharsets.UTF_8, CSVFormat.EXCEL);) {
+            List<CSVRecord> csvRecords = parser.getRecords();
+            for (int i = 1; i < csvRecords.size(); i++) {
+
+                CSVRecord csvRecord = csvRecords.get(i);
+                String item = csvRecord.get(0);
+                String maker = csvRecord.get(1);
+                String specification = csvRecord.get(2);
+                String unit = csvRecord.get(3);
+                int price = 0;
+                String tempPrice = csvRecord.get(4);
+                tempPrice = tempPrice.replaceAll(",", "");
+                if (!StringUtils.isEmpty(tempPrice) && StringUtils.isNumeric(tempPrice)) {
+                    price = Integer.parseInt(tempPrice);
+                }
+
+                long id = ProductIdGenerator.getNewId();
+
+                Product product = new Product(
+                        id,
+                        item,
+                        maker,
+                        specification,
+                        unit,
+                        price,
+                        DEFAULT_QUANTITY
+                );
+                products.add(product);
+            }
+        } catch (Exception e) {
+            // CsvParsingException 예외가 발생하도록 구현합니다.
+            log.error("{}{}", e.getMessage(), e);
+            throw new CsvParsingException();
+        }
 
         return products;
     }
@@ -62,9 +96,9 @@ public class CsvProductParser implements ProductParser {
     @Override
     public void close() throws IOException {
         // TODO#6-2-5 inputStream 객체가 존재하면 close() 메서드를 호출해서 자원을 해제합니다.
-        if(inputStream != null){
+        if (inputStream != null) {
             inputStream.close();
         }
-        
+
     }
 }
