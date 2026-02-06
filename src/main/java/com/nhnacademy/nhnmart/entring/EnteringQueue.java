@@ -45,7 +45,7 @@ public class EnteringQueue {
         }
         // TODO#3-3 capacity와 queue를 초기화합니다.
         this.capacity = capacity;
-        this.queue = new LinkedList<>();
+        this.queue = new LinkedList<>(); // Queue는 앞에서 빼고 뒤에서 넣는구조라서 링크리스트가 적합 (add/poll)
     }
 
     public synchronized void addCustomer(Customer customer) {
