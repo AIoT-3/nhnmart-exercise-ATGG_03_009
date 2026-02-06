@@ -32,12 +32,14 @@ public class SelfCheckoutRequest implements Executable {
 
     public SelfCheckoutRequest(Customer customer, Cart cart, ProductService productService) {
         // TODO#9-2-1 customer, cart, productService가 null이면 IllegalArgumentException 발생
-
+        if (customer == null || cart == null || productService == null){
+            throw new IllegalArgumentException();
+        }
 
         // TODO#9-2-2 customer, cart, productService 초기화
-        this.customer = null;
-        this.cart = null;
-        this.productService = null;
+        this.customer = customer;
+        this.cart = cart;
+        this.productService = productService;
     }
 
     @Override
@@ -51,11 +53,13 @@ public class SelfCheckoutRequest implements Executable {
 
 
 
+
         try {
             // 1초 단위로 결제를 진행합니다.
             Thread.sleep(1000);
         } catch (InterruptedException e) {
             // TODO#9-2-3 InterruptedException 발생 시 RuntimeException을 던집니다.
+            throw new RuntimeException(e);
 
         }
     }
