@@ -32,7 +32,7 @@ public class SelfCheckoutRequest implements Executable {
 
     public SelfCheckoutRequest(Customer customer, Cart cart, ProductService productService) {
         // TODO#9-2-1 customer, cart, productService가 null이면 IllegalArgumentException 발생
-        if (customer == null || cart == null || productService == null){
+        if (customer == null || cart == null || productService == null) {
             throw new IllegalArgumentException();
         }
 
@@ -43,7 +43,7 @@ public class SelfCheckoutRequest implements Executable {
     }
 
     @Override
-    public void execute(){
+    public void execute() {
 
         /* TODO#9-2-3 execute 메서드를 구현합니다.
            - getTotalAmountFromCart() - 결제 금액을 계산하는 메서드
@@ -51,8 +51,18 @@ public class SelfCheckoutRequest implements Executable {
            - 결제할 총 금액이 < customer.money 이면 모든 제품을 반납합니다. productService.returnProduct()를 이용해서 구현합니다.
         */
 
-
-
+        try {
+            int amount = getTotalAmountFromCart();
+            customer.pay(amount);
+        } catch (InsufficientFundsException e) {
+            for (CartItem cartItem : cart.getCartItems()) {
+                productService.returnProduct(cartItem.getProductId(), cartItem.getQuantity());
+            }
+        } catch (Exception e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+        }
 
         try {
             // 1초 단위로 결제를 진행합니다.
@@ -64,9 +74,16 @@ public class SelfCheckoutRequest implements Executable {
         }
     }
 
-    public int getTotalAmountFromCart(){
+    public int getTotalAmountFromCart() {
         // TODO#9-2-4 결제 금액을 계산 후 반환합니다.
-
-        return 0;
+        int totalPrice = 0;
+        for(CartItem cartItem : cart.getCartItems()){
+            long productID = cartItem.getProductId();
+            int quantity = cartItem.getQuantity();
+            Product product = productService.getProduct(productID);
+            int price = product.getPrice();
+            totalPrice += quantity * price;
+        }
+        return totalPrice;
     }
 }
