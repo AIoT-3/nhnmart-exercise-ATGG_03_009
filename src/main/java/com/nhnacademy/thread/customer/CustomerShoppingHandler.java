@@ -144,10 +144,11 @@ public class CustomerShoppingHandler implements Runnable {
         /*TODO#9-1-7 쇼핑 후 결제 대기열 등록
             - checkoutChannel을 이용해서 SelfCheckoutRequest 요청을 등록 합니다.
          */
-        Cart cart = CartLocal.getCart();
+        Cart cart = CartLocal.getCart(); // 로컬카트에 있는 장바구니 가져오기
 
-        Customer customer = CartLocal.getCustomer();
+        Customer customer = CartLocal.getCustomer(); // 로컬카트에 있는 고객 가져오기
 
+        // 고객이 이 장바구니 내용으로 결제를 요청
         checkoutChannel.addRequest(new SelfCheckoutRequest(customer, cart, productService));
     }
 
@@ -164,7 +165,7 @@ public class CustomerShoppingHandler implements Runnable {
     private long getProductIdByRand() {
         //TODO#9-1-10 쇼핑할 제품의 id - 1 ~ productService.gettotalCount() 범위의 random 숫자 반환
         long productCount = productService.getTotalCount();
-        return generator.nextLong(1l, productCount);
+        return generator.nextLong(1L, productCount);
     }
 
 }

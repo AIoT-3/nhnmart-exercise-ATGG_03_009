@@ -55,7 +55,7 @@ public class SelfCheckoutRequest implements Executable {
             int amount = getTotalAmountFromCart();
             customer.pay(amount);
         } catch (InsufficientFundsException e) {
-            for (CartItem cartItem : cart.getCartItems()) {
+            for (CartItem cartItem : cart.getCartItems()) { //gpt
                 productService.returnProduct(cartItem.getProductId(), cartItem.getQuantity());
             }
         } catch (Exception e) {
@@ -77,12 +77,12 @@ public class SelfCheckoutRequest implements Executable {
     public int getTotalAmountFromCart() {
         // TODO#9-2-4 결제 금액을 계산 후 반환합니다.
         int totalPrice = 0;
-        for(CartItem cartItem : cart.getCartItems()){
-            long productID = cartItem.getProductId();
-            int quantity = cartItem.getQuantity();
-            Product product = productService.getProduct(productID);
-            int price = product.getPrice();
-            totalPrice += quantity * price;
+        for(CartItem cartItem : cart.getCartItems()){ // 오른쪽카트아이템하나씩꺼내서 왼쪽 카트아이템변수로 사용
+            long productID = cartItem.getProductId(); // 상품 ID
+            int quantity = cartItem.getQuantity(); // 상품 수량
+            Product product = productService.getProduct(productID); // 상품 ID를 이용해서 삼품정보 조회
+            int price = product.getPrice(); // 상품 가격
+            totalPrice += quantity * price; // 삼품 수 * 가격 = 총가격 누적
         }
         return totalPrice;
     }
