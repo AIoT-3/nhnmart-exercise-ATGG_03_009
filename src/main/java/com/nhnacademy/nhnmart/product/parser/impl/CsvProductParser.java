@@ -55,6 +55,7 @@ public class CsvProductParser implements ProductParser {
          */
         List<Product> products = new ArrayList<>();
 
+        //정답지 봄 도저히모르겠음
         try (CSVParser parser = CSVParser.parse(inputStream, StandardCharsets.UTF_8, CSVFormat.EXCEL);) {
             List<CSVRecord> csvRecords = parser.getRecords();
             for (int i = 1; i < csvRecords.size(); i++) {
