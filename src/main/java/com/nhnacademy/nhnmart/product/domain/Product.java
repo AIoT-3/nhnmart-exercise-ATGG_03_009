@@ -107,7 +107,7 @@ public class Product {
         if (o == null || getClass() != o.getClass()) return false;
         Product product = (Product) o;
         return id == product.id
-                && Objects.equals(item, product.item)
+                && Objects.equals(item, product.item) // 문자열이라 equals사용
                 && Objects.equals(maker, product.maker)
                 && Objects.equals(specification, product.specification)
                 && Objects.equals(unit, product.unit)
