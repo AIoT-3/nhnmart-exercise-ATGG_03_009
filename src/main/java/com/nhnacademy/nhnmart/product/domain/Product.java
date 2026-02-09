@@ -103,7 +103,7 @@ public class Product {
 
     // TODO#6-1-11 equals를 구현합니다.
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(Object o) { // step1 참고
         if (o == null || getClass() != o.getClass()) return false;
         Product product = (Product) o;
         return id == product.id
@@ -117,7 +117,7 @@ public class Product {
 
     // TODO#6-1-12 hashCode를 구현합니다.
     @Override
-    public int hashCode() {
+    public int hashCode() { // step1 참고
         return Objects.hash(id, item, maker, specification, unit, price, quantity);
     }
 
